@@ -1,5 +1,6 @@
 import { Hono } from 'hono'
 import { renderer } from './renderer'
+import { apiRouter } from "./api/api";
 
 const app = new Hono<{ Bindings: CloudflareBindings }>();
 
@@ -9,8 +10,6 @@ app.get('/', (c) => {
   return c.render(<h1>Hello!</h1>)
 })
 
-app.get('/api/hello', (c) => {
-  return c.json({ message: 'Hello from API!' })
-})
+app.route('/api', apiRouter);
 
 export default app
